@@ -1,0 +1,55 @@
+# KlyzioPay server SDK for Python (PEP 621 metadata).
+#
+# requires-python: the oldest CPython branch still supported. As of 2026-12-08 the supported branches are
+# 3.11 (security, EOL 2027-10), 3.12, 3.13, 3.14 and 3.15; 3.10 reached end of life on 2026-10-01.
+# Source: https://devguide.python.org/versions/ (checked 2026-12-08).
+#
+# Build backend: setuptools pinned to an exact release at least two weeks old. 84.2.1 was published
+# 2026-10-20 (latest release on 2026-12-08, not yanked, requires Python >=3.10).
+# Source: https://pypi.org/project/setuptools/84.2.1/ and https://pypi.org/rss/project/setuptools/releases.xml
+# (checked 2026-12-08).
+#
+# No runtime dependencies: the SDK uses only the Python standard library.
+
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "klyziopay"
+version = "0.1.0"
+description = "KlyzioPay server SDK for Python: payments, refunds, webhook endpoints, events and webhook signature verification."
+readme = "README.md"
+# SPDX licence expression (PEP 639). With an SPDX expression, PEP 639 forbids "License ::" classifiers.
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["klyziopay", "payments", "refunds", "webhooks", "sdk"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Office/Business :: Financial",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/webarttechnology/klyziopay-python"
+Source = "https://github.com/webarttechnology/klyziopay-python"
+Changelog = "https://github.com/webarttechnology/klyziopay-python/blob/main/CHANGELOG.md"
+Issues = "https://github.com/webarttechnology/klyziopay-python/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+klyziopay = ["py.typed"]
